@@ -1,0 +1,57 @@
+/* Page-specific additions. Uses only theme variables; monochrome. */
+h4 {
+  font: 500 12px/1.5 var(--mono); letter-spacing: 0.08em; color: var(--fg-mid);
+  margin: 36px 0 0; padding-top: 14px; border-top: 1px solid var(--line);
+}
+h3 + h4, h3 + p + h4 { border-top: 0; padding-top: 0; }
+
+/* Five-column comparison grid (reference + four models) */
+.grid--5 { grid-template-columns: repeat(5, 1fr); }
+
+/* Pipeline rows split into a fixed four-column track so every step has the same size */
+.flow--4 { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }
+.flow--4 + .flow--4 { margin-top: 18px; }
+
+/* Mixed aspect ratios (square packshots next to 16:9 renders): letterbox to 16:9 */
+.flow .frame img, .grid--5 .frame img { aspect-ratio: 16 / 9; object-fit: contain; }
+
+.scene { margin-top: 64px; }
+.scene:first-of-type { margin-top: 48px; }
+.scene > h3 { margin-top: 0; }
+
+.media-note { margin: 28px 0 0; font: 400 12px/1.5 var(--mono); color: var(--fg-dim); }
+.media-note + .media { margin-top: 10px; }
+.after-table { margin-top: 18px; }
+
+/* Zoomable before/after slider (page.js). Both layers share one transform. */
+.compare img { transform-origin: 0 0; }
+.compare.is-zoomed, .is-expanded .compare { touch-action: none; }
+.compare.is-zoomed { cursor: grab; }
+.compare.is-panning { cursor: grabbing; }
+.zc { position: absolute; right: 12px; bottom: 12px; display: flex; background: var(--bar-bg); border: 1px solid var(--fg-faint); }
+.zc button {
+  display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px;
+  font: 500 14px/1 var(--mono); color: var(--fg); background: none; border: 0; cursor: pointer;
+}
+.zc button + button { border-left: 1px solid var(--fg-faint); }
+.zc button:hover:not(:disabled) { background: var(--bg-raised); }
+.zc button:disabled { color: var(--fg-faint); cursor: default; }
+.zc button:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+.zc .zc__lvl { min-width: 46px; font-size: 11px; letter-spacing: 0.06em; }
+.media.is-expanded {
+  position: fixed; inset: 0; z-index: 60; margin: 0; padding: 16px;
+  display: grid; place-items: center; background: var(--veil);
+}
+.media.is-expanded .compare { width: min(100%, calc((100vh - 32px) * var(--ar))); }
+@supports (height: 100dvh) {
+  .media.is-expanded .compare { width: min(100%, calc((100dvh - 32px) * var(--ar))); }
+}
+.zc-ph { margin: 28px 0 0; }
+.media-note + .zc-ph { margin-top: 10px; }
+.zc-lock { overflow: hidden; }
+
+@media (max-width: 860px) {
+  .grid--5 { grid-template-columns: repeat(2, 1fr); }
+  .flow--4 { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .flow--4 + .flow--4 { margin-top: 18px; }
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Product-faithful AI product photography · Karol Roszak</title>
+<meta name="description" content="Real packshots placed into AI-generated lifestyle scenes with the packaging kept identical to the reference: a composite pipeline of segmentation, inpainting, paste-back and relighting.">
+<script>
+  // Set the theme before first paint. Dark is the default.
+  try { const t = localStorage.getItem("showcase-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="bar__brand" href="#top">KAROL ROSZAK</a>
+    <nav class="bar__nav">
+      <a href="#problem">Problem</a>
+      <a href="#baseline">Baseline</a>
+      <a href="#approach">Approach</a>
+      <a href="#results">Results</a>
+      <a href="#tradeoffs">Trade-offs</a>
+      <a href="#summary">Summary</a>
+    </nav>
+    <button class="bar__theme" type="button" data-theme-toggle aria-label="Switch colour theme">Light</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><b>Project showcase</b> &nbsp;/&nbsp; Apr 2026 · Freelance, Netherlands</p>
+      <h1>Product-faithful AI product photography</h1>
+      <p class="lede">Real pet-food packshots placed into AI-generated lifestyle scenes, with the packaging kept identical to the reference. Diffusion models generate the scene; every product pixel in the final image comes from the original packshot.</p>
+      <ul class="tags">
+        <li>BiRefNet</li><li>Nano Banana Pro</li><li>Inpainting</li><li>Compositing</li><li>Harmonization &amp; relighting</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="problem">
+    <div class="wrap">
+      <p class="sec__no">01</p>
+      <h2>Problem statement</h2>
+      <p>The goal is to generate high-quality images of a pet-food brand's products placed in various lifestyle scenes, with one critical constraint: <strong>the product in the generated image must be as close to 100% identical to the reference image as possible</strong>. Every label detail, every color, every piece of text on the packaging should be indistinguishable from the original.</p>
+      <p>This is the core challenge: current diffusion-based image generation models cannot reliably reproduce fine-grained product details with near-perfect accuracy. Small hallucinations, text distortions, and color shifts are inherent to the generative process.</p>
+      <h3>Products tested</h3>
+      <div class="grid grid--3"><figure><div class="frame"><img src="img/ref_product_a.jpg" data-zoom="img/ref_product_a.full.jpg" width="1000" height="1000" alt="Light can (400 g), chicken and liver: reference packshot"></div><figcaption><b>Product A</b> · Light can (400 g), chicken and liver</figcaption></figure><figure><div class="frame"><img src="img/ref_product_b.jpg" data-zoom="img/ref_product_b.full.jpg" width="1000" height="1000" alt="Dark can (200 g), kangaroo: reference packshot"></div><figcaption><b>Product B</b> · Dark can (200 g), kangaroo</figcaption></figure><figure><div class="frame"><img src="img/ref_product_c.jpg" data-zoom="img/ref_product_c.full.jpg" width="1000" height="1000" alt="Pouch (70 g), chicken and salmon: reference packshot"></div><figcaption><b>Product C</b> · Pouch (70 g), chicken and salmon</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section id="baseline">
+    <div class="wrap">
+      <p class="sec__no">02</p>
+      <h2>Baseline: can diffusion models do this?</h2>
+      <p>To establish a baseline, four state-of-the-art image generation models were tasked with a simple objective: given a reference product image, generate the same product on a clean background, maximizing resemblance to the original. Each model generated images for three different products.</p>
+      <h3>2.1 Pure AI generation</h3>
+      <p>Models tested: <strong>Nano Banana</strong>, <strong>Nano Banana Pro</strong>, <strong>Seedream 4.5</strong>, <strong>Flux 2.0 Pro</strong>.</p>
+<h4>Product A · Light can (400 g), chicken and liver</h4>
+<div class="grid grid--5"><figure><div class="frame"><img src="img/ref_product_a.jpg" data-zoom="img/ref_product_a.full.jpg" width="1000" height="1000" loading="lazy" alt="Light can (400 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_a_nano_banana.jpg" data-zoom="img/baseline_product_a_nano_banana.jpg" width="1344" height="768" loading="lazy" alt="Light can (400 g): Nano Banana reconstruction"></div><figcaption>Nano Banana</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_a_nano_banana_pro.jpg" data-zoom="img/baseline_product_a_nano_banana_pro.full.jpg" width="1400" height="781" loading="lazy" alt="Light can (400 g): Nano Banana Pro reconstruction"></div><figcaption>Nano Banana Pro</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_a_seedream_4_5.jpg" data-zoom="img/baseline_product_a_seedream_4_5.full.jpg" width="1400" height="788" loading="lazy" alt="Light can (400 g): Seedream 4.5 reconstruction"></div><figcaption>Seedream 4.5</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_a_flux_2_pro.jpg" data-zoom="img/baseline_product_a_flux_2_pro.full.jpg" width="1400" height="793" loading="lazy" alt="Light can (400 g): Flux 2.0 Pro reconstruction"></div><figcaption>Flux 2.0 Pro</figcaption></figure></div>
+<h4>Product B · Dark can (200 g), kangaroo</h4>
+<div class="grid grid--5"><figure><div class="frame"><img src="img/ref_product_b.jpg" data-zoom="img/ref_product_b.full.jpg" width="1000" height="1000" loading="lazy" alt="Dark can (200 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_b_nano_banana.jpg" data-zoom="img/baseline_product_b_nano_banana.jpg" width="1344" height="768" loading="lazy" alt="Dark can (200 g): Nano Banana reconstruction"></div><figcaption>Nano Banana</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_b_nano_banana_pro.jpg" data-zoom="img/baseline_product_b_nano_banana_pro.full.jpg" width="1400" height="781" loading="lazy" alt="Dark can (200 g): Nano Banana Pro reconstruction"></div><figcaption>Nano Banana Pro</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_b_seedream_4_5.jpg" data-zoom="img/baseline_product_b_seedream_4_5.full.jpg" width="1400" height="788" loading="lazy" alt="Dark can (200 g): Seedream 4.5 reconstruction"></div><figcaption>Seedream 4.5</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_b_flux_2_pro.jpg" data-zoom="img/baseline_product_b_flux_2_pro.full.jpg" width="1400" height="793" loading="lazy" alt="Dark can (200 g): Flux 2.0 Pro reconstruction"></div><figcaption>Flux 2.0 Pro</figcaption></figure></div>
+<h4>Product C · Pouch (70 g), chicken and salmon</h4>
+<div class="grid grid--5"><figure><div class="frame"><img src="img/ref_product_c.jpg" data-zoom="img/ref_product_c.full.jpg" width="1000" height="1000" loading="lazy" alt="Pouch (70 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_c_nano_banana.jpg" data-zoom="img/baseline_product_c_nano_banana.jpg" width="1344" height="768" loading="lazy" alt="Pouch (70 g): Nano Banana reconstruction"></div><figcaption>Nano Banana</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_c_nano_banana_pro.jpg" data-zoom="img/baseline_product_c_nano_banana_pro.full.jpg" width="1400" height="781" loading="lazy" alt="Pouch (70 g): Nano Banana Pro reconstruction"></div><figcaption>Nano Banana Pro</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_c_seedream_4_5.jpg" data-zoom="img/baseline_product_c_seedream_4_5.full.jpg" width="1400" height="788" loading="lazy" alt="Pouch (70 g): Seedream 4.5 reconstruction"></div><figcaption>Seedream 4.5</figcaption></figure><figure><div class="frame"><img src="img/baseline_product_c_flux_2_pro.jpg" data-zoom="img/baseline_product_c_flux_2_pro.full.jpg" width="1400" height="793" loading="lazy" alt="Pouch (70 g): Flux 2.0 Pro reconstruction"></div><figcaption>Flux 2.0 Pro</figcaption></figure></div>
+      <div class="note"><span class="note__t">Observation</span>All models achieve approximately 90-95% resemblance at best. Fine details are consistently lost: label text becomes illegible or altered, colors shift subtly, and packaging geometry gets distorted. None achieve the near-100% fidelity required.</div>
+
+      <h3>2.2 Product replacement approach</h3>
+      <p>A second baseline was tested: generate an image with a diffusion model, then replace the AI-generated product with the original reference product. Even in a simple 1:1 generation context, this demonstrates that product replacement is the key to achieving maximum fidelity.</p>
+<h4>Product A · Light can (400 g)</h4>
+<div class="flow"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_a.jpg" data-zoom="img/ref_product_a.full.jpg" width="1000" height="1000" loading="lazy" alt="Light can (400 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/replace_product_a_generated.jpg" data-zoom="img/replace_product_a_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Light can (400 g): AI-generated image"></div><figcaption>AI generated</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/replace_product_a_final.jpg" data-zoom="img/replace_product_a_final.full.jpg" width="1400" height="781" loading="lazy" alt="Light can (400 g): product replaced with the reference"></div><figcaption>Product replaced (final)</figcaption></figure></div>
+<h4>Product B · Dark can (200 g)</h4>
+<div class="flow"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_b.jpg" data-zoom="img/ref_product_b.full.jpg" width="1000" height="1000" loading="lazy" alt="Dark can (200 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/replace_product_b_generated.jpg" data-zoom="img/replace_product_b_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Dark can (200 g): AI-generated image"></div><figcaption>AI generated</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/replace_product_b_final.jpg" data-zoom="img/replace_product_b_final.full.jpg" width="1400" height="781" loading="lazy" alt="Dark can (200 g): product replaced with the reference"></div><figcaption>Product replaced (final)</figcaption></figure></div>
+<h4>Product C · Pouch (70 g)</h4>
+<div class="flow"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_c.jpg" data-zoom="img/ref_product_c.full.jpg" width="1000" height="1000" loading="lazy" alt="Pouch (70 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/replace_product_c_generated.jpg" data-zoom="img/replace_product_c_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Pouch (70 g): AI-generated image"></div><figcaption>AI generated</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/replace_product_c_final.jpg" data-zoom="img/replace_product_c_final.full.jpg" width="1400" height="781" loading="lazy" alt="Pouch (70 g): product replaced with the reference"></div><figcaption>Product replaced (final)</figcaption></figure></div>
+      <p class="media-note">Drag across the image to compare the AI-generated can with the replaced original. Zoom in: the differences are small. Look at the small print on the left and right sides of the label, and at the mascot above the brand name.</p>
+      <div class="media"><div class="compare"><img src="img/replace_product_a_final.jpg" data-full="img/replace_product_a_final.full.jpg" width="1400" height="781" loading="lazy" alt="Light can: product replaced"><div class="compare__top"><img src="img/replace_product_a_generated.jpg" data-full="img/replace_product_a_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Light can: AI-generated image"></div><span class="compare__tag compare__tag--l">AI generated</span><span class="compare__tag compare__tag--r">Replaced</span><div class="compare__bar"></div></div></div>
+      <div class="note"><span class="note__t">Key insight</span>Replacing the AI-generated product with the original reference restores near-perfect product fidelity. The challenge becomes: how to do this in complex scenes while making the product look naturally integrated.</div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap">
+      <p class="sec__no">03</p>
+      <h2>My approach: composite pipeline</h2>
+      <p>Based on the baseline findings, I designed a multi-step composite workflow that preserves maximum product fidelity while generating professional-quality scene backgrounds: extract product, place on canvas, generate background, replace product, harmonize and relight.</p>
+      <div class="flow"><figure><div class="step">01 Extract</div><div class="frame"><img src="img/ref_product_a.jpg" data-zoom="img/ref_product_a.full.jpg" width="1000" height="1000" loading="lazy" alt="Pipeline step 1: extract"></div><figcaption>Reference packshot, segmented with BiRefNet</figcaption></figure><figure><div class="step">02 Place</div><div class="frame"><img src="img/scene_a_product_a_canvas.jpg" data-zoom="img/scene_a_product_a_canvas.full.jpg" width="1400" height="781" loading="lazy" alt="Pipeline step 2: place"></div><figcaption>Product on a 2752×1536 canvas</figcaption></figure><figure><div class="step">03 Generate</div><div class="frame"><img src="img/scene_a_product_a_generated.jpg" data-zoom="img/scene_a_product_a_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Pipeline step 3: generate"></div><figcaption>Scene filled around the product</figcaption></figure><figure><div class="step">04 Replace</div><div class="frame"><img src="img/scene_a_product_a_replaced.jpg" data-zoom="img/scene_a_product_a_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Pipeline step 4: replace"></div><figcaption>Original pixels pasted back</figcaption></figure><figure><div class="step">05 Harmonize</div><div class="frame"><img src="img/scene_a_product_a_relit.jpg" data-zoom="img/scene_a_product_a_relit.full.jpg" width="1400" height="781" loading="lazy" alt="Pipeline step 5: harmonize"></div><figcaption>Color match and relight</figcaption></figure></div>
+
+      <h3>Step 1: Product extraction</h3>
+      <p>Using BiRefNet (a high-accuracy segmentation model), the product is extracted from its reference image with a clean transparent background. This gives a pixel-perfect cutout.</p>
+      <h3>Step 2: Canvas placement</h3>
+      <p>The extracted product is placed on a target canvas (2752×1536) at a chosen scale and position. This placement defines where the product will appear in the final image. An inpainting mask is generated marking the empty area to be filled.</p>
+      <h3>Step 3: Background generation</h3>
+      <p>A diffusion model (Nano Banana Pro via API) generates the scene around the product using the inpainting mask. The model fills the background while the product position acts as a guide. The AI-generated version of the product is then replaced with the original extracted product, restoring maximum fidelity.</p>
+      <h3>Step 4: Harmonization &amp; relighting</h3>
+      <p>A 5-layer harmonization pipeline blends the product into the scene:</p>
+      <table class="table">
+        <thead><tr><th>Layer</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>1 · Color match</td><td>Transfers the scene's color palette onto the product region</td></tr>
+          <tr><td>2 · Directional light</td><td>Adds subtle brightness direction matching the scene's light source</td></tr>
+          <tr><td>3 · Edge ambient</td><td>Creates soft ambient color spill at product edges</td></tr>
+          <tr><td>4 · Overlay blend</td><td>Projects scene light patterns onto the product (masked)</td></tr>
+          <tr><td>5 · Frequency separation</td><td>Applies broad lighting gradients (masked)</td></tr>
+        </tbody>
+      </table>
+      <p class="after-table">All effects are applied only to the product region via masking, leaving the background untouched.</p>
+      <p class="media-note">Drag across the image to compare the pasted-back product before and after harmonization. Zoom in on the pouch: only the product changes, and its white areas pick up the green of the forest light.</p>
+      <div class="media"><div class="compare"><img src="img/scene_a_product_c_relit.jpg" data-full="img/scene_a_product_c_relit.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, pouch: relit"><div class="compare__top"><img src="img/scene_a_product_c_replaced.jpg" data-full="img/scene_a_product_c_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, pouch: product replaced"></div><span class="compare__tag compare__tag--l">Replaced</span><span class="compare__tag compare__tag--r">Relit</span><div class="compare__bar"></div></div></div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <p class="sec__no">04</p>
+      <h2>Results: 5 scene settings</h2>
+      <p>The pipeline was tested across 5 diverse scene settings, each with different lighting, mood, and composition. Three products were run through each setting (2 images per product). Below, two representative pipelines are shown per setting. Click any image to open it at full resolution.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat__n">5</div><div class="stat__l">Scene settings</div></div>
+        <div class="stat"><div class="stat__n">3</div><div class="stat__l">Products</div></div>
+        <div class="stat"><div class="stat__n">4</div><div class="stat__l">Baseline models compared</div></div>
+        <div class="stat"><div class="stat__n">2752×1536</div><div class="stat__l">Output canvas</div></div>
+      </div>
+<div class="scene"><h3 id="scene-a">A · Wild forest / jungle</h3>
+<p>Centered product (0.4x) on a mossy log, dappled jungle sunlight, lush vegetation.</p>
+<h4>Product A · Light can (400 g), chicken and liver · relit</h4>
+<div class="flow flow--4"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_a.jpg" data-zoom="img/ref_product_a.full.jpg" width="1000" height="1000" loading="lazy" alt="Scene A, light can (400 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/scene_a_product_a_canvas.jpg" data-zoom="img/scene_a_product_a_canvas.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, light can (400 g): canvas placement"></div><figcaption>Canvas placement</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/scene_a_product_a_mask.jpg" data-zoom="img/scene_a_product_a_mask.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, light can (400 g): inpaint mask"></div><figcaption>Inpaint mask</figcaption></figure><figure><div class="step">04</div><div class="frame"><img src="img/scene_a_product_a_generated.jpg" data-zoom="img/scene_a_product_a_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, light can (400 g): ai generated"></div><figcaption>AI generated</figcaption></figure></div>
+<div class="flow flow--4"><figure><div class="step">05</div><div class="frame"><img src="img/scene_a_product_a_replaced.jpg" data-zoom="img/scene_a_product_a_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, light can (400 g): product replaced"></div><figcaption>Product replaced</figcaption></figure><figure><div class="step">06</div><div class="frame"><img src="img/scene_a_product_a_relit.jpg" data-zoom="img/scene_a_product_a_relit.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, light can (400 g): relit"></div><figcaption>Relit (final)</figcaption></figure></div>
+<h4>Product C · Pouch (70 g), chicken and salmon · relit</h4>
+<div class="flow flow--4"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_c.jpg" data-zoom="img/ref_product_c.full.jpg" width="1000" height="1000" loading="lazy" alt="Scene A, pouch (70 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/scene_a_product_c_canvas.jpg" data-zoom="img/scene_a_product_c_canvas.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, pouch (70 g): canvas placement"></div><figcaption>Canvas placement</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/scene_a_product_c_mask.jpg" data-zoom="img/scene_a_product_c_mask.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, pouch (70 g): inpaint mask"></div><figcaption>Inpaint mask</figcaption></figure><figure><div class="step">04</div><div class="frame"><img src="img/scene_a_product_c_generated.jpg" data-zoom="img/scene_a_product_c_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, pouch (70 g): ai generated"></div><figcaption>AI generated</figcaption></figure></div>
+<div class="flow flow--4"><figure><div class="step">05</div><div class="frame"><img src="img/scene_a_product_c_replaced.jpg" data-zoom="img/scene_a_product_c_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, pouch (70 g): product replaced"></div><figcaption>Product replaced</figcaption></figure><figure><div class="step">06</div><div class="frame"><img src="img/scene_a_product_c_relit.jpg" data-zoom="img/scene_a_product_c_relit.full.jpg" width="1400" height="781" loading="lazy" alt="Scene A, pouch (70 g): relit"></div><figcaption>Relit (final)</figcaption></figure></div></div>
+<div class="scene"><h3 id="scene-b">B · Kitchen lifestyle + catch phrase</h3>
+<p>Product in the left third (0.3x) on an oak countertop, warm kitchen light, typography on the right.</p>
+<h4>Product A · Light can (400 g), chicken and liver · placement fixed, relit</h4>
+<div class="flow flow--4"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_a.jpg" data-zoom="img/ref_product_a.full.jpg" width="1000" height="1000" loading="lazy" alt="Scene B, light can (400 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/scene_b_product_a_canvas.jpg" data-zoom="img/scene_b_product_a_canvas.full.jpg" width="1400" height="781" loading="lazy" alt="Scene B, light can (400 g): canvas placement"></div><figcaption>Canvas placement</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/scene_b_product_a_mask.jpg" data-zoom="img/scene_b_product_a_mask.full.jpg" width="1400" height="781" loading="lazy" alt="Scene B, light can (400 g): inpaint mask"></div><figcaption>Inpaint mask</figcaption></figure><figure><div class="step">04</div><div class="frame"><img src="img/scene_b_product_a_generated.jpg" data-zoom="img/scene_b_product_a_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Scene B, light can (400 g): ai generated"></div><figcaption>AI generated</figcaption></figure></div>
+<div class="flow flow--4"><figure><div class="step">05</div><div class="frame"><img src="img/scene_b_product_a_replaced.jpg" data-zoom="img/scene_b_product_a_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Scene B, light can (400 g): product replaced"></div><figcaption>Product replaced</figcaption></figure><figure><div class="step">06</div><div class="frame"><img src="img/scene_b_product_a_fixed.jpg" data-zoom="img/scene_b_product_a_fixed.full.jpg" width="1400" height="781" loading="lazy" alt="Scene B, light can (400 g): placement fixed"></div><figcaption>Placement fixed</figcaption></figure><figure><div class="step">07</div><div class="frame"><img src="img/scene_b_product_a_relit.jpg" data-zoom="img/scene_b_product_a_relit.full.jpg" width="1400" height="781" loading="lazy" alt="Scene B, light can (400 g): relit"></div><figcaption>Relit (final)</figcaption></figure></div>
+<h4>Product B · Dark can (200 g), kangaroo</h4>
+<div class="flow flow--4"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_b.jpg" data-zoom="img/ref_product_b.full.jpg" width="1000" height="1000" loading="lazy" alt="Scene B, dark can (200 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/scene_b_product_b_canvas.jpg" data-zoom="img/scene_b_product_b_canvas.full.jpg" width="1400" height="781" loading="lazy" alt="Scene B, dark can (200 g): canvas placement"></div><figcaption>Canvas placement</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/scene_b_product_b_mask.jpg" data-zoom="img/scene_b_product_b_mask.full.jpg" width="1400" height="781" loading="lazy" alt="Scene B, dark can (200 g): inpaint mask"></div><figcaption>Inpaint mask</figcaption></figure><figure><div class="step">04</div><div class="frame"><img src="img/scene_b_product_b_generated.jpg" data-zoom="img/scene_b_product_b_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Scene B, dark can (200 g): ai generated"></div><figcaption>AI generated</figcaption></figure></div>
+<div class="flow flow--4"><figure><div class="step">05</div><div class="frame"><img src="img/scene_b_product_b_replaced.jpg" data-zoom="img/scene_b_product_b_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Scene B, dark can (200 g): product replaced"></div><figcaption>Product replaced (final)</figcaption></figure></div></div>
+<div class="scene"><h3 id="scene-c">C · Campfire / hiking trail</h3>
+<p>Product on the right (0.4x) on a rock near a campfire, golden hour, pine trees.</p>
+<h4>Product B · Dark can (200 g), kangaroo · relit</h4>
+<div class="flow flow--4"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_b.jpg" data-zoom="img/ref_product_b.full.jpg" width="1000" height="1000" loading="lazy" alt="Scene C, dark can (200 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/scene_c_product_b_canvas.jpg" data-zoom="img/scene_c_product_b_canvas.full.jpg" width="1400" height="781" loading="lazy" alt="Scene C, dark can (200 g): canvas placement"></div><figcaption>Canvas placement</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/scene_c_product_b_mask.jpg" data-zoom="img/scene_c_product_b_mask.full.jpg" width="1400" height="781" loading="lazy" alt="Scene C, dark can (200 g): inpaint mask"></div><figcaption>Inpaint mask</figcaption></figure><figure><div class="step">04</div><div class="frame"><img src="img/scene_c_product_b_generated.jpg" data-zoom="img/scene_c_product_b_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Scene C, dark can (200 g): ai generated"></div><figcaption>AI generated</figcaption></figure></div>
+<div class="flow flow--4"><figure><div class="step">05</div><div class="frame"><img src="img/scene_c_product_b_replaced.jpg" data-zoom="img/scene_c_product_b_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Scene C, dark can (200 g): product replaced"></div><figcaption>Product replaced</figcaption></figure><figure><div class="step">06</div><div class="frame"><img src="img/scene_c_product_b_relit.jpg" data-zoom="img/scene_c_product_b_relit.full.jpg" width="1400" height="781" loading="lazy" alt="Scene C, dark can (200 g): relit"></div><figcaption>Relit (final)</figcaption></figure></div>
+<h4>Product C · Pouch (70 g), chicken and salmon · relit</h4>
+<div class="flow flow--4"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_c.jpg" data-zoom="img/ref_product_c.full.jpg" width="1000" height="1000" loading="lazy" alt="Scene C, pouch (70 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/scene_c_product_c_canvas.jpg" data-zoom="img/scene_c_product_c_canvas.full.jpg" width="1400" height="781" loading="lazy" alt="Scene C, pouch (70 g): canvas placement"></div><figcaption>Canvas placement</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/scene_c_product_c_mask.jpg" data-zoom="img/scene_c_product_c_mask.full.jpg" width="1400" height="781" loading="lazy" alt="Scene C, pouch (70 g): inpaint mask"></div><figcaption>Inpaint mask</figcaption></figure><figure><div class="step">04</div><div class="frame"><img src="img/scene_c_product_c_generated.jpg" data-zoom="img/scene_c_product_c_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Scene C, pouch (70 g): ai generated"></div><figcaption>AI generated</figcaption></figure></div>
+<div class="flow flow--4"><figure><div class="step">05</div><div class="frame"><img src="img/scene_c_product_c_replaced.jpg" data-zoom="img/scene_c_product_c_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Scene C, pouch (70 g): product replaced"></div><figcaption>Product replaced</figcaption></figure><figure><div class="step">06</div><div class="frame"><img src="img/scene_c_product_c_relit.jpg" data-zoom="img/scene_c_product_c_relit.full.jpg" width="1400" height="781" loading="lazy" alt="Scene C, pouch (70 g): relit"></div><figcaption>Relit (final)</figcaption></figure></div></div>
+<div class="scene"><h3 id="scene-d">D · Premium dark + ingredients</h3>
+<p>Center-bottom (0.35x) on black marble, moody lighting, raw ingredients on both sides.</p>
+<h4>Product A · Light can (400 g), chicken and liver · placement fixed, relit</h4>
+<div class="flow flow--4"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_a.jpg" data-zoom="img/ref_product_a.full.jpg" width="1000" height="1000" loading="lazy" alt="Scene D, light can (400 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/scene_d_product_a_canvas.jpg" data-zoom="img/scene_d_product_a_canvas.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, light can (400 g): canvas placement"></div><figcaption>Canvas placement</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/scene_d_product_a_mask.jpg" data-zoom="img/scene_d_product_a_mask.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, light can (400 g): inpaint mask"></div><figcaption>Inpaint mask</figcaption></figure><figure><div class="step">04</div><div class="frame"><img src="img/scene_d_product_a_generated.jpg" data-zoom="img/scene_d_product_a_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, light can (400 g): ai generated"></div><figcaption>AI generated</figcaption></figure></div>
+<div class="flow flow--4"><figure><div class="step">05</div><div class="frame"><img src="img/scene_d_product_a_replaced.jpg" data-zoom="img/scene_d_product_a_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, light can (400 g): product replaced"></div><figcaption>Product replaced</figcaption></figure><figure><div class="step">06</div><div class="frame"><img src="img/scene_d_product_a_fixed.jpg" data-zoom="img/scene_d_product_a_fixed.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, light can (400 g): placement fixed"></div><figcaption>Placement fixed</figcaption></figure><figure><div class="step">07</div><div class="frame"><img src="img/scene_d_product_a_relit.jpg" data-zoom="img/scene_d_product_a_relit.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, light can (400 g): relit"></div><figcaption>Relit (final)</figcaption></figure></div>
+<h4>Product C · Pouch (70 g), chicken and salmon · placement fixed, relit</h4>
+<div class="flow flow--4"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_c.jpg" data-zoom="img/ref_product_c.full.jpg" width="1000" height="1000" loading="lazy" alt="Scene D, pouch (70 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/scene_d_product_c_canvas.jpg" data-zoom="img/scene_d_product_c_canvas.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, pouch (70 g): canvas placement"></div><figcaption>Canvas placement</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/scene_d_product_c_mask.jpg" data-zoom="img/scene_d_product_c_mask.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, pouch (70 g): inpaint mask"></div><figcaption>Inpaint mask</figcaption></figure><figure><div class="step">04</div><div class="frame"><img src="img/scene_d_product_c_generated.jpg" data-zoom="img/scene_d_product_c_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, pouch (70 g): ai generated"></div><figcaption>AI generated</figcaption></figure></div>
+<div class="flow flow--4"><figure><div class="step">05</div><div class="frame"><img src="img/scene_d_product_c_replaced.jpg" data-zoom="img/scene_d_product_c_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, pouch (70 g): product replaced"></div><figcaption>Product replaced</figcaption></figure><figure><div class="step">06</div><div class="frame"><img src="img/scene_d_product_c_fixed.jpg" data-zoom="img/scene_d_product_c_fixed.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, pouch (70 g): placement fixed"></div><figcaption>Placement fixed</figcaption></figure><figure><div class="step">07</div><div class="frame"><img src="img/scene_d_product_c_relit.jpg" data-zoom="img/scene_d_product_c_relit.full.jpg" width="1400" height="781" loading="lazy" alt="Scene D, pouch (70 g): relit"></div><figcaption>Relit (final)</figcaption></figure></div></div>
+<div class="scene"><h3 id="scene-e">E · Cyberpunk neon</h3>
+<p>Centered (0.5x) on a reflective surface, magenta, cyan and blue neon, rain-slicked street.</p>
+<h4>Product A · Light can (400 g), chicken and liver · relit</h4>
+<div class="flow flow--4"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_a.jpg" data-zoom="img/ref_product_a.full.jpg" width="1000" height="1000" loading="lazy" alt="Scene E, light can (400 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/scene_e_product_a_canvas.jpg" data-zoom="img/scene_e_product_a_canvas.full.jpg" width="1400" height="781" loading="lazy" alt="Scene E, light can (400 g): canvas placement"></div><figcaption>Canvas placement</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/scene_e_product_a_mask.jpg" data-zoom="img/scene_e_product_a_mask.full.jpg" width="1400" height="781" loading="lazy" alt="Scene E, light can (400 g): inpaint mask"></div><figcaption>Inpaint mask</figcaption></figure><figure><div class="step">04</div><div class="frame"><img src="img/scene_e_product_a_generated.jpg" data-zoom="img/scene_e_product_a_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Scene E, light can (400 g): ai generated"></div><figcaption>AI generated</figcaption></figure></div>
+<div class="flow flow--4"><figure><div class="step">05</div><div class="frame"><img src="img/scene_e_product_a_replaced.jpg" data-zoom="img/scene_e_product_a_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Scene E, light can (400 g): product replaced"></div><figcaption>Product replaced</figcaption></figure><figure><div class="step">06</div><div class="frame"><img src="img/scene_e_product_a_relit.jpg" data-zoom="img/scene_e_product_a_relit.full.jpg" width="1400" height="781" loading="lazy" alt="Scene E, light can (400 g): relit"></div><figcaption>Relit (final)</figcaption></figure></div>
+<h4>Product C · Pouch (70 g), chicken and salmon · relit</h4>
+<div class="flow flow--4"><figure><div class="step">01</div><div class="frame"><img src="img/ref_product_c.jpg" data-zoom="img/ref_product_c.full.jpg" width="1000" height="1000" loading="lazy" alt="Scene E, pouch (70 g): reference"></div><figcaption>Reference</figcaption></figure><figure><div class="step">02</div><div class="frame"><img src="img/scene_e_product_c_canvas.jpg" data-zoom="img/scene_e_product_c_canvas.full.jpg" width="1400" height="781" loading="lazy" alt="Scene E, pouch (70 g): canvas placement"></div><figcaption>Canvas placement</figcaption></figure><figure><div class="step">03</div><div class="frame"><img src="img/scene_e_product_c_mask.jpg" data-zoom="img/scene_e_product_c_mask.full.jpg" width="1400" height="781" loading="lazy" alt="Scene E, pouch (70 g): inpaint mask"></div><figcaption>Inpaint mask</figcaption></figure><figure><div class="step">04</div><div class="frame"><img src="img/scene_e_product_c_generated.jpg" data-zoom="img/scene_e_product_c_generated.full.jpg" width="1400" height="781" loading="lazy" alt="Scene E, pouch (70 g): ai generated"></div><figcaption>AI generated</figcaption></figure></div>
+<div class="flow flow--4"><figure><div class="step">05</div><div class="frame"><img src="img/scene_e_product_c_replaced.jpg" data-zoom="img/scene_e_product_c_replaced.full.jpg" width="1400" height="781" loading="lazy" alt="Scene E, pouch (70 g): product replaced"></div><figcaption>Product replaced</figcaption></figure><figure><div class="step">06</div><div class="frame"><img src="img/scene_e_product_c_relit.jpg" data-zoom="img/scene_e_product_c_relit.full.jpg" width="1400" height="781" loading="lazy" alt="Scene E, pouch (70 g): relit"></div><figcaption>Relit (final)</figcaption></figure></div></div>
+    </div>
+  </section>
+
+  <section id="tradeoffs">
+    <div class="wrap">
+      <p class="sec__no">05</p>
+      <h2>Trade-offs &amp; future improvements</h2>
+
+      <h3>Same-angle limitation</h3>
+      <p>The reference product image must match the desired angle in the final scene. If the product needs to appear rotated or from a different perspective, the current pipeline cannot handle that.</p>
+      <p><strong>Remedy:</strong> Use Gaussian splatting or other 3D reconstruction methods to create a full 3D model of the product from a simple video. This would allow extracting any angle as a reference frame. This is arguably the industry-standard approach for high-end product visualization.</p>
+
+      <h3>Nothing can appear in front of the product</h3>
+      <p>Since the original product is composited over the AI-generated scene, any objects the AI places in front of the product get covered. This limits scene compositions where, e.g., a leaf or steam partially overlaps the product.</p>
+      <p><strong>Remedy:</strong> Use advanced object detection and instance segmentation to identify foreground objects, then apply proper depth-aware masking. The product replacement would only affect the product region minus any detected foreground overlaps.</p>
+
+      <h3>Harmonization requires per-scene tuning</h3>
+      <p>Each scene has different lighting conditions, so the harmonization parameters (color match strength, light direction, relight intensity) need to be adjusted per setting for optimal results.</p>
+      <p><strong>Remedy:</strong> Develop an automatic light estimation module that analyzes the generated background and derives harmonization parameters. Alternatively, train a small model to predict optimal blend settings from scene characteristics.</p>
+
+      <h3>Placement accuracy</h3>
+      <p>In some cases, the product placement didn't perfectly align with the AI-generated scene context (e.g., product floating slightly above a surface). This required manual placement corrections.</p>
+      <p><strong>Remedy:</strong> Implement depth-aware placement that analyzes the generated scene's surface geometry and adjusts product position/scale to match. Surface detection models can automate this.</p>
+    </div>
+  </section>
+
+  <section id="summary">
+    <div class="wrap">
+      <p class="sec__no">06</p>
+      <h2>Summary and next steps</h2>
+      <p>The composite workflow addresses the core problem: generating product images with <strong>near-perfect product fidelity</strong> in diverse, professional-quality scenes. The baseline tests showed that none of the diffusion models tested achieves this on its own: fine details, text, and colors degrade.</p>
+      <p>Separating the problem into background generation and product compositing combines AI-generated scenes with pixel-exact product preservation. The open items are automated harmonization and handling product angles that differ from the reference.</p>
+      <ul class="list">
+        <li><strong>Arbitrary angles:</strong> 3D reconstruction of the product (e.g. Gaussian splatting) to render any viewpoint as the reference.</li>
+        <li><strong>Foreground occlusion:</strong> depth-aware instance segmentation so scene elements can overlap the product.</li>
+        <li><strong>Automatic harmonization:</strong> light estimation from the generated background to set the harmonization parameters per scene.</li>
+        <li><strong>Placement:</strong> surface-aware positioning and scaling to remove manual placement corrections.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="foot__name">KAROL ROSZAK</div>
+      <div class="foot__role">Generative AI Engineer · Image &amp; Video Generation · Agentic Systems</div>
+    </div>
+    <div class="foot__links">
+      <a href="https://lorakszak.com">lorakszak.com</a>
+      <a href="https://linkedin.com/in/lorakszak">LinkedIn</a>
+      <a href="https://lorakszak.com/connect">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="theme.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
